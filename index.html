@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Séquence de yoga: fiches interactives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div class="wrap">
+ <h1>Séquence de yoga</h1>
+ <nav class="tabs" role="tablist">
+  <button data-view="seance" class="on">Séance</button>
+  <button data-view="biblio">Bibliothèque</button>
+  <button data-view="notes">Notes de révision</button>
+ </nav></div></header>
+<main class="wrap">
+ <section id="seance" class="view">
+  <div class="intro"><p>Une séance d'environ <b id="total"></b>, en 8 blocs. Lancez le chrono pour suivre les postures une par une, ou parcourez la bibliothèque.</p>
+  <div class="opts"><label><input type="checkbox" id="optDetail" checked> Étapes détaillées</label>
+  <label><input type="checkbox" id="optVar" checked> Variantes et notes</label>
+  <label><input type="checkbox" id="optSound"> Signal sonore</label></div></div>
+  <div id="blocks"></div>
+ </section>
+ <section id="biblio" class="view" hidden>
+  <div class="filters"><input id="q" type="search" placeholder="Rechercher: pigeon, Tadasana, dos...">
+   <select id="fb"><option value="">Tous les blocs</option></select>
+   <select id="fl"><option value="">Tous niveaux</option><option value="1">Base</option><option value="2">Intermédiaire</option><option value="3">Avancé</option></select></div>
+  <div id="grid" class="grid"></div>
+ </section>
+ <section id="notes" class="view" hidden>
+  <h2>Corrections et interprétations</h2><ul id="rev"></ul>
+  <p class="muted">Les liens vidéo sont à ajouter dans <code>data.js</code>, champ <code>video</code> de chaque posture, à la réception de la vidéo.</p>
+ </section>
+</main>
+<div id="player" class="player" hidden>
+ <div class="pl-head"><span id="plBlock"></span><button id="plClose" aria-label="Fermer">Fermer</button></div>
+ <div id="plFig" class="plfig"></div>
+ <h2 id="plName"></h2><p id="plSub" class="muted"></p>
+ <div id="plTime" class="time">0:00</div>
+ <div class="ctrl"><button id="plPrev">Précédent</button><button id="plPlay" class="primary">Démarrer</button><button id="plNext">Suivant</button></div>
+ <ol id="plSteps"></ol>
+</div>
+<dialog id="dlg"></dialog>
+<script src="figs.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body></html>
