@@ -7,7 +7,7 @@ const names=p=>`<div class="names"><i>${p.en}</i>${p.sk?` · ${p.sk}`:""}${p.ph?
 function stepsHTML(p){return `<ol class="steps">${p.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="extra"><b>Respiration:</b> ${p.resp}${p.care.length?`<br><b>Vigilance:</b> ${p.care.join(" ")}`:""}${p.note?`<br><i>Note: ${p.note}</i>`:""}${p.video?`<br><a href="${p.video}" target="_blank" rel="noopener">Voir la vidéo</a>`:""}</div>`}
 const total=POSES.reduce((a,p)=>a+p.dur,0);$("#total").textContent=Math.round(total/60)+" minutes";
 // Séance
-const ml=JSON.parse(localStorage.getItem("yogaMusic")||"{}");
+const ml={};
 function musicHTML(b){
  const sp=`https://open.spotify.com/search/${encodeURIComponent(b.q)}`;
  const fm=`https://pixabay.com/music/search/${encodeURIComponent(b.q)}/`;
@@ -29,7 +29,7 @@ document.addEventListener("click",e=>{
  if(t.closest("[data-mus]")){const m=$("#m-"+t.closest("[data-mus]").dataset.mus);m.hidden=!m.hidden;return}
  if(t.closest("a,input,.music")||t.closest("#player")&&!t.closest("[data-nav]"))return;
  const o=t.closest("[data-open]");if(o)openCard(o.dataset.open)});
-document.addEventListener("change",e=>{const i=e.target.dataset?.music;if(i){ml[i]=e.target.value.trim();localStorage.setItem("yogaMusic",JSON.stringify(ml));const m=$("#m-"+i);m.innerHTML=musicHTML(bl(i))}});
+document.addEventListener("change",e=>{const i=e.target.dataset?.music;if(i){ml[i]=e.target.value.trim();const m=$("#m-"+i);m.innerHTML=musicHTML(bl(i))}});
 // Bibliothèque
 BLOCKS.forEach(b=>$("#fb").insertAdjacentHTML("beforeend",`<option value="${b.id}">${b.n}. ${b.fr}</option>`));
 function grid(){const q=$("#q").value.toLowerCase(),fb=$("#fb").value,fl=$("#fl").value;
