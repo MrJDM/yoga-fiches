@@ -14,9 +14,20 @@
 <main class="wrap">
  <section id="seance" class="view">
   <div class="intro"><p>Une séance d'environ <b id="total"></b>, en 8 blocs. Lancez le chrono pour suivre les postures une par une, ou parcourez la bibliothèque.</p>
-  <div class="opts"><label><input type="checkbox" id="optDetail" checked> Étapes détaillées</label>
+  <div class="opts"><label><input type="radio" name="mode" value="full" checked> Séance complète</label><label><input type="radio" name="mode" value="short"> Séance courte (environ 30 min)</label>
+  <button class="btn primary" id="startAll">Lancer toute la séance</button><label><input type="checkbox" id="optDetail" checked> Étapes détaillées</label>
   <label><input type="checkbox" id="optVar" checked> Variantes et notes</label>
   <label><input type="checkbox" id="optSound"> Signal sonore</label></div></div>
+  <details class="voice" id="voiceBox"><summary>Voix et défilement automatique</summary>
+   <div class="vgrid"><label>Voix <select id="voiceSel"></select></label>
+   <label>Vitesse <input type="range" id="vRate" min="0.6" max="1.4" step="0.05" value="0.9"></label>
+   <label>Tonalité <input type="range" id="vPitch" min="0.5" max="1.5" step="0.05" value="1"></label>
+   <label>Volume voix <input type="range" id="vVol" min="0.2" max="1" step="0.05" value="1"></label>
+   <label><input type="checkbox" id="optVoice" checked> Activer la voix</label>
+   <label><input type="checkbox" id="optAuto" checked> Enchaîner automatiquement</label>
+   <label><input type="checkbox" id="optShortSay"> Consignes courtes</label>
+   <button class="btn" id="vTest">Tester la voix</button></div>
+   <p class="muted">La liste des voix dépend de votre appareil. Pour une voix masculine ou féminine, essayez les voix françaises proposées.</p></details>
   <div id="blocks"></div>
  </section>
  <section id="biblio" class="view" hidden>
@@ -34,7 +45,7 @@
  <div class="pl-head"><span id="plBlock"></span><button id="plClose" aria-label="Fermer">Fermer</button></div>
  <div id="plFig" class="plfig"></div>
  <h2 id="plName"></h2><p id="plSub" class="muted"></p>
- <div id="plTime" class="time">0:00</div>
+ <div id="plTime" class="time">0:00</div><p id="plNext2" class="muted" style="text-align:center;margin:0 0 10px"></p>
  <div class="ctrl"><button id="plPrev">Précédent</button><button id="plPlay" class="primary">Démarrer</button><button id="plNext">Suivant</button></div>
  <ol id="plSteps"></ol>
 </div>

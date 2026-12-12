@@ -41,3 +41,6 @@ dialog::backdrop{background:rgba(0,0,0,.4)}.dlgb{padding:20px}
 code{background:var(--soft);padding:1px 5px;border-radius:5px}
 @media(max-width:560px){.row{grid-template-columns:1fr}.top .wrap{padding-top:8px}}
 .fig{max-height:170px}.plfig .fig{max-height:260px}.figs .fig{max-height:none}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:14px 0}.voice summary{cursor:pointer;font-weight:600}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0;align-items:center}.vgrid label{display:flex;flex-direction:column;gap:3px;font-size:.9rem}.vgrid label:has(input[type=checkbox]){flex-direction:row;gap:8px}.vgrid select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;max-width:100%}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
